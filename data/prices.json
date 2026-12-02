@@ -1,0 +1,455 @@
+{
+  "version": 2,
+  "currency": "EGP",
+  "boards": [
+    {
+      "city": "rashid",
+      "sample": true,
+      "updatedAt": "2026-12-02",
+      "previousWeek": "2026-11-25",
+      "methodology": "fictional-demonstration-data",
+      "historyWeeks": [
+        "2026-10-28",
+        "2026-11-04",
+        "2026-11-11",
+        "2026-11-18",
+        "2026-11-25",
+        "2026-12-02"
+      ],
+      "rows": [
+        {
+          "district": "corniche",
+          "street": "شارع الكورنيش",
+          "propertyType": "apartment",
+          "salePerM2": 12000,
+          "previousSalePerM2": 11750,
+          "monthlyRent": 5500,
+          "previousMonthlyRent": 5300,
+          "history": {
+            "salePerM2": [
+              11200,
+              11400,
+              11350,
+              11600,
+              11750,
+              12000
+            ],
+            "monthlyRent": [
+              5000,
+              5100,
+              5100,
+              5200,
+              5300,
+              5500
+            ]
+          }
+        },
+        {
+          "district": "corniche",
+          "street": "الشوارع المتفرعة من الكورنيش",
+          "propertyType": "apartment",
+          "salePerM2": 10500,
+          "previousSalePerM2": 10500,
+          "monthlyRent": 4800,
+          "previousMonthlyRent": 5000,
+          "history": {
+            "salePerM2": [
+              10100,
+              10200,
+              10400,
+              10450,
+              10500,
+              10500
+            ],
+            "monthlyRent": [
+              4700,
+              4800,
+              4900,
+              4900,
+              5000,
+              4800
+            ]
+          }
+        },
+        {
+          "district": "corniche",
+          "street": "شارع الكورنيش",
+          "propertyType": "shop",
+          "salePerM2": 28500,
+          "previousSalePerM2": 28000,
+          "monthlyRent": 8500,
+          "previousMonthlyRent": 8200,
+          "history": {
+            "salePerM2": [
+              26700,
+              27000,
+              27500,
+              27200,
+              28000,
+              28500
+            ],
+            "monthlyRent": [
+              7800,
+              8000,
+              8000,
+              8100,
+              8200,
+              8500
+            ]
+          }
+        },
+        {
+          "district": "city-centre",
+          "street": "شارع الجيش",
+          "propertyType": "apartment",
+          "salePerM2": 9500,
+          "previousSalePerM2": 9300,
+          "monthlyRent": 4000,
+          "previousMonthlyRent": 4000,
+          "history": {
+            "salePerM2": [
+              9100,
+              9000,
+              9200,
+              9250,
+              9300,
+              9500
+            ],
+            "monthlyRent": [
+              3800,
+              3900,
+              3900,
+              4000,
+              4000,
+              4000
+            ]
+          }
+        },
+        {
+          "district": "city-centre",
+          "street": "شارع عبد السلام عارف",
+          "propertyType": "apartment",
+          "salePerM2": 9000,
+          "previousSalePerM2": 9200,
+          "monthlyRent": 3700,
+          "previousMonthlyRent": 3800,
+          "history": {
+            "salePerM2": [
+              9400,
+              9300,
+              9350,
+              9250,
+              9200,
+              9000
+            ],
+            "monthlyRent": [
+              3900,
+              3900,
+              3850,
+              3800,
+              3800,
+              3700
+            ]
+          }
+        },
+        {
+          "district": "city-centre",
+          "street": "شارع عبد السلام عارف",
+          "propertyType": "office",
+          "salePerM2": 13000,
+          "previousSalePerM2": 12800,
+          "monthlyRent": 4500,
+          "previousMonthlyRent": 4400,
+          "history": {
+            "salePerM2": [
+              12300,
+              12500,
+              12400,
+              12700,
+              12800,
+              13000
+            ],
+            "monthlyRent": [
+              4200,
+              4300,
+              4300,
+              4400,
+              4400,
+              4500
+            ]
+          }
+        },
+        {
+          "district": "old-town",
+          "street": "شارع دهليز الملك",
+          "propertyType": "house",
+          "salePerM2": 11500,
+          "previousSalePerM2": 11500,
+          "monthlyRent": 6200,
+          "previousMonthlyRent": 6200,
+          "history": {
+            "salePerM2": [
+              11300,
+              11400,
+              11400,
+              11500,
+              11500,
+              11500
+            ],
+            "monthlyRent": [
+              6200,
+              6200,
+              6200,
+              6200,
+              6200,
+              6200
+            ]
+          }
+        },
+        {
+          "district": "old-town",
+          "street": "الشوارع المتفرعة من دهليز الملك",
+          "propertyType": "apartment",
+          "salePerM2": 7800,
+          "previousSalePerM2": 8000,
+          "monthlyRent": 2800,
+          "previousMonthlyRent": 2900,
+          "history": {
+            "salePerM2": [
+              8200,
+              8100,
+              8100,
+              8050,
+              8000,
+              7800
+            ],
+            "monthlyRent": [
+              3000,
+              3000,
+              2950,
+              2900,
+              2900,
+              2800
+            ]
+          }
+        },
+        {
+          "district": "market",
+          "street": "شارع السوق",
+          "propertyType": "shop",
+          "salePerM2": 25000,
+          "previousSalePerM2": 24000,
+          "monthlyRent": 6500,
+          "previousMonthlyRent": 6200,
+          "history": {
+            "salePerM2": [
+              23200,
+              23500,
+              23800,
+              23750,
+              24000,
+              25000
+            ],
+            "monthlyRent": [
+              5800,
+              6000,
+              6000,
+              6100,
+              6200,
+              6500
+            ]
+          }
+        },
+        {
+          "district": "market",
+          "street": "الشوارع المتفرعة من السوق",
+          "propertyType": "shop",
+          "salePerM2": 22000,
+          "previousSalePerM2": 22500,
+          "monthlyRent": 5000,
+          "previousMonthlyRent": 5000,
+          "history": {
+            "salePerM2": [
+              22900,
+              23100,
+              22800,
+              22750,
+              22500,
+              22000
+            ],
+            "monthlyRent": [
+              4800,
+              4900,
+              5000,
+              5000,
+              5000,
+              5000
+            ]
+          }
+        },
+        {
+          "district": "market",
+          "street": "الشوارع المتفرعة من السوق",
+          "propertyType": "apartment",
+          "salePerM2": 8500,
+          "previousSalePerM2": 8500,
+          "monthlyRent": 3300,
+          "previousMonthlyRent": 3200,
+          "history": {
+            "salePerM2": [
+              8200,
+              8300,
+              8350,
+              8400,
+              8500,
+              8500
+            ],
+            "monthlyRent": [
+              3000,
+              3100,
+              3100,
+              3200,
+              3200,
+              3300
+            ]
+          }
+        },
+        {
+          "district": "station",
+          "street": "شارع المحطة",
+          "propertyType": "apartment",
+          "salePerM2": 8200,
+          "previousSalePerM2": 8000,
+          "monthlyRent": 3500,
+          "previousMonthlyRent": 3500,
+          "history": {
+            "salePerM2": [
+              7700,
+              7800,
+              7900,
+              8000,
+              8000,
+              8200
+            ],
+            "monthlyRent": [
+              3300,
+              3400,
+              3400,
+              3500,
+              3500,
+              3500
+            ]
+          }
+        },
+        {
+          "district": "station",
+          "street": "الشوارع المتفرعة من شارع المحطة",
+          "propertyType": "apartment",
+          "salePerM2": 7200,
+          "previousSalePerM2": 7400,
+          "monthlyRent": 3000,
+          "previousMonthlyRent": 3100,
+          "history": {
+            "salePerM2": [
+              7600,
+              7550,
+              7500,
+              7500,
+              7400,
+              7200
+            ],
+            "monthlyRent": [
+              3200,
+              3200,
+              3150,
+              3100,
+              3100,
+              3000
+            ]
+          }
+        },
+        {
+          "district": "outskirts",
+          "street": "بالقرب من مدخل المدينة",
+          "propertyType": "land",
+          "salePerM2": 5000,
+          "previousSalePerM2": 4900,
+          "monthlyRent": null,
+          "previousMonthlyRent": null,
+          "history": {
+            "salePerM2": [
+              4700,
+              4800,
+              null,
+              4850,
+              4900,
+              5000
+            ],
+            "monthlyRent": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "district": "outskirts",
+          "street": "المناطق السكنية عند مدخل المدينة",
+          "propertyType": "house",
+          "salePerM2": 11000,
+          "previousSalePerM2": 10800,
+          "monthlyRent": 6000,
+          "previousMonthlyRent": 5900,
+          "history": {
+            "salePerM2": [
+              10400,
+              10500,
+              10600,
+              10700,
+              10800,
+              11000
+            ],
+            "monthlyRent": [
+              5600,
+              5700,
+              5800,
+              5800,
+              5900,
+              6000
+            ]
+          }
+        },
+        {
+          "district": "outskirts",
+          "street": "المناطق السكنية عند مدخل المدينة",
+          "propertyType": "apartment",
+          "salePerM2": 6800,
+          "previousSalePerM2": 6800,
+          "monthlyRent": 2500,
+          "previousMonthlyRent": 2500,
+          "history": {
+            "salePerM2": [
+              6500,
+              6600,
+              6700,
+              6750,
+              6800,
+              6800
+            ],
+            "monthlyRent": [
+              2400,
+              2400,
+              2450,
+              2500,
+              2500,
+              2500
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
