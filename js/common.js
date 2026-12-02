@@ -742,6 +742,20 @@
       circle(95, 115, 39, "#91a99a");
       circle(556, 98, 35, "#91a99a");
 
+    } else if (scene === "aerial") {
+      /* Top-down placeholder, like a satellite view. */
+      rect(0, 0, 640, 400, "#a9b58a");
+      rect(0, 0, 250, 170, "#c4b783");
+      rect(250, 0, 390, 120, "#8fa273");
+      rect(0, 170, 200, 230, "#8fa273");
+      rect(430, 120, 210, 280, "#bfae7d");
+      rect(200, 250, 230, 150, "#9db07f");
+      path("M0 300 L640 190 L640 218 L0 330 Z", "#d9d3c0");
+      path("M300 0 L330 0 L350 400 L318 400 Z", "#d9d3c0");
+      circle(70, 60, 22, "#6f8a5f");
+      circle(560, 70, 26, "#6f8a5f");
+      circle(520, 330, 20, "#6f8a5f");
+      circle(130, 360, 18, "#6f8a5f");
     } else if (scene === "street") {
       rect(0, 285, 640, 115, "#b8bcb2");
 
@@ -922,7 +936,65 @@
     return svg;
   }
 
+  /*
+   * Optional parcel boundary for land listings.
+   * photo.parcel = { outline: [[x, y], ...] } with x and y as
+   * percentages (0-100) of the photo. The photo must be 16:10
+   * so the outline lines up with the picture.
+   */
+  function parcelOutline(parcel) {
+    if (!parcel || !Array.isArray(parcel.outline)) return null;
+
+    const points = parcel.outline;
+
+    if (
+      points.length < 3 ||
+      points.length > 60 ||
+      !points.every(function (pt) {
+        return Array.isArray(pt) &&
+          pt.length === 2 &&
+          pt.every(function (n) {
+            return typeof n === "number" && n >= 0 && n <= 100;
+          });
+      })
+    ) {
+      return null;
+    }
+
+    const svg = svgEl("svg", {
+      viewBox: "0 0 100 100",
+      preserveAspectRatio: "none",
+      class: "parcel-outline",
+      "aria-hidden": "true",
+      focusable: "false"
+    });
+
+    svg.append(
+      svgEl("polygon", {
+        points: points.map(function (pt) {
+          return pt[0] + "," + pt[1];
+        }).join(" "),
+        class: "parcel-shape"
+      })
+    );
+
+    return svg;
+  }
+
   function photoElement(photo, listing, eager) {
+    const base = basePhotoElement(photo, listing, eager);
+    const outline = photo ? parcelOutline(photo.parcel) : null;
+
+    if (!outline) return base;
+
+    const frame = el("span", "parcel-frame");
+
+    frame.append(base, outline);
+
+    return frame;
+  }
+
+  function basePhotoElement(photo, listing, eager) {
     const image = photo || {
       scene: "exterior",
       palette: "sand",
@@ -973,6 +1045,10 @@
     const card = el("article", "property-card");
     const media = el("div", "card-media");
 
+    if (listing.propertyType === "land") {
+      card.classList.add("property-card-land");
+    }
+
     media.append(
       photoElement(
         Array.isArray(listing.photos)
@@ -986,6 +1062,16 @@
     if (listing.sample === true) {
       media.append(
         el("span", "sample-ribbon", "نموذج تجريبي")
+      );
+    }
+
+    if (
+      Array.isArray(listing.photos) &&
+      listing.photos[0] &&
+      parcelOutline(listing.photos[0].parcel)
+    ) {
+      media.append(
+        el("span", "parcel-tag", "حدود القطعة")
       );
     }
 
