@@ -1,0 +1,534 @@
+{
+  "version": 2,
+  "listings": [
+    {
+      "id": "RSH-001",
+      "city": "rashid",
+      "district": "corniche",
+      "street": "شارع الكورنيش",
+      "title": "شقة واسعة قريبة من النيل",
+      "deal": "sale",
+      "propertyType": "apartment",
+      "price": 1450000,
+      "area": 125,
+      "rooms": 3,
+      "bathrooms": 2,
+      "floor": "الدور التالت",
+      "finish": "تشطيب كامل",
+      "furnished": false,
+      "description": "شقة مساحتها ١٢٥ متر، فيها ٣ غرف وريسبشن وحمامين ومطبخ. قريبة من الكورنيش والخدمات، وفيها إضاءة طبيعية كويسة.\nده نموذج لتجربة الموقع، مش عقار معروض للبيع فعلاً.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": true,
+      "previewVerificationDate": "2026-11-30",
+      "addedAt": "2026-12-01T10:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "interior",
+          "palette": "teal",
+          "alt": "رسم توضيحي لريسبشن شقة"
+        },
+        {
+          "scene": "kitchen",
+          "palette": "teal",
+          "alt": "رسم توضيحي لمطبخ الشقة"
+        },
+        {
+          "scene": "exterior",
+          "palette": "teal",
+          "alt": "رسم توضيحي لواجهة عمارة سكنية"
+        }
+      ]
+    },
+    {
+      "id": "RSH-002",
+      "city": "rashid",
+      "district": "city-centre",
+      "street": "شارع الجيش",
+      "title": "شقة للبيع في وسط البلد",
+      "deal": "sale",
+      "propertyType": "apartment",
+      "price": 920000,
+      "area": 100,
+      "rooms": 2,
+      "bathrooms": 1,
+      "floor": "الدور التاني",
+      "finish": "تشطيب كامل",
+      "furnished": false,
+      "description": "شقة مناسبة لأسرة صغيرة، قريبة من المحلات والمواصلات. غرفتين وريسبشن ومطبخ وحمام، بمساحة ١٠٠ متر.\nده نموذج تجريبي، والسعر والمواصفات للتوضيح بس.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-30T12:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "exterior",
+          "palette": "sand",
+          "alt": "رسم توضيحي لعمارة في وسط البلد"
+        },
+        {
+          "scene": "interior",
+          "palette": "sand",
+          "alt": "رسم توضيحي لغرفة معيشة"
+        },
+        {
+          "scene": "kitchen",
+          "palette": "sand",
+          "alt": "رسم توضيحي لمطبخ"
+        }
+      ]
+    },
+    {
+      "id": "RSH-003",
+      "city": "rashid",
+      "district": "station",
+      "street": "شارع المحطة",
+      "title": "شقة للإيجار قريبة من المواصلات",
+      "deal": "rent",
+      "propertyType": "apartment",
+      "price": 3500,
+      "area": 90,
+      "rooms": 2,
+      "bathrooms": 1,
+      "floor": "الدور الأول",
+      "finish": "تشطيب عادي",
+      "furnished": false,
+      "description": "شقة للإيجار الشهري بمساحة ٩٠ متر، فيها غرفتين وريسبشن وحمام ومطبخ. مناسبة لأسرة صغيرة وقريبة من المواصلات.\nده نموذج للتجربة، مش شقة متاحة للإيجار فعلاً.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": true,
+      "previewVerificationDate": "2026-11-28",
+      "addedAt": "2026-11-29T09:30:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "interior",
+          "palette": "cream",
+          "alt": "رسم توضيحي لريسبشن شقة للإيجار"
+        },
+        {
+          "scene": "exterior",
+          "palette": "cream",
+          "alt": "رسم توضيحي للواجهة الخارجية"
+        }
+      ]
+    },
+    {
+      "id": "RSH-004",
+      "city": "rashid",
+      "district": "market",
+      "street": "شارع السوق",
+      "title": "محل تجاري للإيجار",
+      "deal": "rent",
+      "propertyType": "shop",
+      "price": 6000,
+      "area": 38,
+      "rooms": null,
+      "bathrooms": 1,
+      "floor": "الدور الأرضي",
+      "finish": "تشطيب كامل",
+      "furnished": false,
+      "description": "محل مساحته ٣٨ متر وواجهته على الشارع، مناسب لأنشطة تجارية صغيرة حسب التراخيص المطلوبة. فيه مساحة عرض وحمام.\nده مثال لشكل إعلان المحلات، مش عرض إيجار حقيقي.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-28T14:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "shop",
+          "palette": "teal",
+          "alt": "رسم توضيحي لواجهة محل تجاري"
+        },
+        {
+          "scene": "street",
+          "palette": "sand",
+          "alt": "رسم توضيحي لشارع تجاري"
+        }
+      ]
+    },
+    {
+      "id": "RSH-005",
+      "city": "rashid",
+      "district": "old-town",
+      "street": "شارع دهليز الملك",
+      "title": "بيت مستقل قريب من المنطقة الأثرية",
+      "deal": "sale",
+      "propertyType": "house",
+      "price": 2100000,
+      "area": 180,
+      "rooms": 5,
+      "bathrooms": 2,
+      "floor": "دورين",
+      "finish": "محتاج تجديد",
+      "furnished": false,
+      "description": "بيت مستقل من دورين، إجمالي المساحة المبنية ١٨٠ متر، وفيه ٥ غرف وحمامين. محتاج شوية تجديدات.\nقبل شراء أو تعديل أي عقار في منطقة أثرية، لازم تراجع التراخيص والقيود الخاصة بالمكان مع الجهات المختصة.\nالإعلان ده نموذج تجريبي بس.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-27T11:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "exterior",
+          "palette": "clay",
+          "alt": "رسم توضيحي لبيت مستقل"
+        },
+        {
+          "scene": "interior",
+          "palette": "clay",
+          "alt": "رسم توضيحي لمساحة داخلية"
+        },
+        {
+          "scene": "street",
+          "palette": "clay",
+          "alt": "رسم توضيحي لشارع سكني"
+        }
+      ]
+    },
+    {
+      "id": "RSH-006",
+      "city": "rashid",
+      "district": "corniche",
+      "street": "شارع متفرع من الكورنيش",
+      "title": "شقة مفروشة للإيجار الشهري",
+      "deal": "rent",
+      "propertyType": "apartment",
+      "price": 6500,
+      "area": 110,
+      "rooms": 3,
+      "bathrooms": 1,
+      "floor": "الدور الرابع",
+      "finish": "تشطيب حديث",
+      "furnished": true,
+      "description": "شقة مفروشة فيها ٣ غرف وريسبشن ومطبخ وحمام. قريبة من النيل ومناسبة للإقامة الشهرية.\nالفرش والسعر والتفاصيل كلها أمثلة لتجربة الموقع.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-26T13:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "interior",
+          "palette": "clay",
+          "alt": "رسم توضيحي لشقة مفروشة"
+        },
+        {
+          "scene": "kitchen",
+          "palette": "cream",
+          "alt": "رسم توضيحي لمطبخ مجهز"
+        },
+        {
+          "scene": "exterior",
+          "palette": "clay",
+          "alt": "رسم توضيحي لعمارة سكنية"
+        }
+      ]
+    },
+    {
+      "id": "RSH-007",
+      "city": "rashid",
+      "district": "outskirts",
+      "street": "بالقرب من مدخل المدينة",
+      "title": "قطعة أرض على أطراف رشيد",
+      "deal": "sale",
+      "propertyType": "land",
+      "price": 1150000,
+      "area": 230,
+      "rooms": null,
+      "bathrooms": null,
+      "floor": null,
+      "finish": null,
+      "furnished": null,
+      "description": "قطعة أرض بمساحة افتراضية ٢٣٠ متر. قبل شراء أي أرض، لازم تتأكد من الاستخدام المسموح وإمكانية البناء من الجهات المختصة.\nده نموذج تجريبي، ومش دليل إن فيه أرض معروضة للبيع في المكان ده.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-25T08:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "land",
+          "palette": "sand",
+          "alt": "رسم توضيحي لقطعة أرض"
+        },
+        {
+          "scene": "street",
+          "palette": "cream",
+          "alt": "رسم توضيحي للمنطقة المحيطة بالأرض"
+        }
+      ]
+    },
+    {
+      "id": "RSH-008",
+      "city": "rashid",
+      "district": "city-centre",
+      "street": "شارع عبد السلام عارف",
+      "title": "مكتب صغير للإيجار",
+      "deal": "rent",
+      "propertyType": "office",
+      "price": 4500,
+      "area": 65,
+      "rooms": 2,
+      "bathrooms": 1,
+      "floor": "الدور الأول",
+      "finish": "تشطيب كامل",
+      "furnished": false,
+      "description": "مكتب فيه غرفتين وحمام، بمساحة ٦٥ متر. مناسب للشغل المكتبي بعد التأكد من الاستخدام المسموح والتراخيص المطلوبة.\nده نموذج تجريبي، مش مكتب متاح للإيجار فعلاً.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-24T15:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "interior",
+          "palette": "teal",
+          "alt": "رسم توضيحي لمساحة مكتبية"
+        },
+        {
+          "scene": "exterior",
+          "palette": "cream",
+          "alt": "رسم توضيحي للمبنى"
+        }
+      ]
+    },
+    {
+      "id": "RSH-009",
+      "city": "rashid",
+      "district": "station",
+      "street": "شارع متفرع من شارع المحطة",
+      "title": "شقة نص تشطيب بسعر مناسب",
+      "deal": "sale",
+      "propertyType": "apartment",
+      "price": 740000,
+      "area": 105,
+      "rooms": 3,
+      "bathrooms": 1,
+      "floor": "الدور التاني",
+      "finish": "نص تشطيب",
+      "furnished": false,
+      "description": "شقة مساحتها ١٠٥ متر، فيها ٣ غرف وحمام وريسبشن ومطبخ. نص تشطيب عشان المشتري يقدر يكملها بالشكل اللي يناسبه.\nده نموذج للتجربة، والصور رسوم توضيحية مش صور لعقار حقيقي.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-23T11:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "exterior",
+          "palette": "cream",
+          "alt": "رسم توضيحي لعمارة سكنية"
+        },
+        {
+          "scene": "street",
+          "palette": "cream",
+          "alt": "رسم توضيحي للشارع"
+        }
+      ]
+    },
+    {
+      "id": "RSH-010",
+      "city": "rashid",
+      "district": "market",
+      "street": "شارع متفرع من السوق",
+      "title": "محل للبيع بواجهة على الشارع",
+      "deal": "sale",
+      "propertyType": "shop",
+      "price": 780000,
+      "area": 32,
+      "rooms": null,
+      "bathrooms": 1,
+      "floor": "الدور الأرضي",
+      "finish": "تشطيب كامل",
+      "furnished": false,
+      "description": "محل تجاري مساحته ٣٢ متر، فيه واجهة عرض على الشارع وحمام صغير. نوع النشاط التجاري بيتحدد حسب التراخيص المطلوبة.\nده نموذج تجريبي لشكل إعلان محل للبيع.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-22T10:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "shop",
+          "palette": "clay",
+          "alt": "رسم توضيحي لواجهة محل للبيع"
+        },
+        {
+          "scene": "street",
+          "palette": "teal",
+          "alt": "رسم توضيحي لشارع المحلات"
+        }
+      ]
+    },
+    {
+      "id": "RSH-011",
+      "city": "rashid",
+      "district": "outskirts",
+      "street": "منطقة سكنية بالقرب من مدخل رشيد",
+      "title": "بيت عائلي بمساحة كبيرة",
+      "deal": "sale",
+      "propertyType": "house",
+      "price": 2650000,
+      "area": 240,
+      "rooms": 6,
+      "bathrooms": 3,
+      "floor": "دورين",
+      "finish": "تشطيب كامل",
+      "furnished": false,
+      "description": "بيت عائلي من دورين، إجمالي المساحة المبنية ٢٤٠ متر، وفيه ٦ غرف و٣ حمامات ومساحات معيشة منفصلة.\nالبيت والسعر والمواصفات كلها أمثلة لتجربة واضح.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-21T12:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "exterior",
+          "palette": "teal",
+          "alt": "رسم توضيحي لبيت عائلي"
+        },
+        {
+          "scene": "interior",
+          "palette": "sand",
+          "alt": "رسم توضيحي لغرفة معيشة"
+        },
+        {
+          "scene": "kitchen",
+          "palette": "sand",
+          "alt": "رسم توضيحي لمطبخ البيت"
+        }
+      ]
+    },
+    {
+      "id": "RSH-012",
+      "city": "rashid",
+      "district": "old-town",
+      "street": "شارع متفرع من دهليز الملك",
+      "title": "شقة صغيرة للإيجار في شارع هادي",
+      "deal": "rent",
+      "propertyType": "apartment",
+      "price": 2800,
+      "area": 75,
+      "rooms": 2,
+      "bathrooms": 1,
+      "floor": "الدور الأول",
+      "finish": "تشطيب عادي",
+      "furnished": false,
+      "description": "شقة بسيطة للإيجار الشهري، فيها غرفتين وريسبشن وحمام ومطبخ. مناسبة للي بيدور على مساحة صغيرة وميزانية محدودة.\nده نموذج تجريبي، مش عقار متاح للإيجار فعلاً.",
+      "status": "published",
+      "sample": true,
+      "verified": false,
+      "previewVerified": false,
+      "previewVerificationDate": null,
+      "addedAt": "2026-11-20T09:00:00+02:00",
+      "verification": {
+        "identity": false,
+        "ownership": false,
+        "electricity": false,
+        "walkthrough": false,
+        "date": null
+      },
+      "photos": [
+        {
+          "scene": "interior",
+          "palette": "sand",
+          "alt": "رسم توضيحي لشقة صغيرة"
+        },
+        {
+          "scene": "exterior",
+          "palette": "sand",
+          "alt": "رسم توضيحي للمبنى السكني"
+        }
+      ]
+    }
+  ]
+}
