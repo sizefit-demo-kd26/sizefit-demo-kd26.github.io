@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124c43">
+  <meta name="description" content="تفاصيل العقار والسعر والمنطقة ومعلومات التحقق على واضح.">
+  <title>تفاصيل العقار | واضح</title>
+
+  <link rel="canonical" href="https://wadeh.example/listing.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <meta name="robots" content="noindex,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="واضح">
+  <meta property="og:title" content="تفاصيل العقار | واضح">
+  <meta property="og:description" content="شوف تفاصيل العقار واتواصل من غير سمسار.">
+  <meta property="og:url" content="https://wadeh.example/listing.html">
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/listing.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">انتقل للمحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="واضح - الصفحة الرئيسية">
+        <img src="/assets/logo.svg" width="116" height="48" alt="واضح">
+      </a>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="/">العقارات</a>
+        <a href="/prices.html">الأسعار</a>
+        <a href="/about.html">عن واضح</a>
+      </nav>
+
+      <a class="button button-primary header-cta" href="/add.html">
+        أضف عقارك
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="container section-spacing listing-page">
+
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a id="back-to-listings" href="/">العقارات</a>
+      <span aria-hidden="true">/</span>
+      <span id="breadcrumb-current" aria-current="page">
+        تفاصيل العقار
+      </span>
+    </nav>
+
+    <div id="detail-sample-notice"
+         class="notice notice-sand detail-sample-notice"
+         hidden>
+      <strong>نموذج تجريبي — مش إعلان حقيقي</strong>
+      <p>
+        الصور والسعر والمواصفات للتوضيح فقط.
+        النموذج ده مخضعش لأي تحقق حقيقي.
+      </p>
+    </div>
+
+    <div class="detail-heading">
+      <div class="detail-title-group">
+        <div id="detail-badges" class="badge-row" hidden></div>
+
+        <h1 id="detail-title">تفاصيل العقار</h1>
+
+        <p id="detail-location" class="muted detail-location" hidden></p>
+      </div>
+
+      <button id="share-button"
+              class="button button-outline share-button"
+              type="button"
+              aria-label="شارك رابط العقار"
+              title="شارك رابط العقار"
+              hidden>
+        <svg viewBox="0 0 24 24"
+             width="22"
+             height="22"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M12 15V3M7 8l5-5 5 5"/>
+          <path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>
+        </svg>
+        <span class="share-label">مشاركة</span>
+      </button>
+    </div>
+
+    <div id="detail-loading" class="empty-state" role="status">
+      <p>بنحمّل تفاصيل العقار...</p>
+    </div>
+
+    <div id="detail-not-found" class="empty-state" hidden>
+      <span class="empty-symbol" aria-hidden="true">⌂</span>
+      <p>ممكن يكون الإعلان اتشال أو الرابط مش صحيح.</p>
+      <a href="/" class="button button-primary">
+        شوف باقي العقارات
+      </a>
+    </div>
+
+    <div id="detail-error" class="empty-state" role="alert" hidden>
+      <p>اتأكد من الإنترنت وجرّب تاني.</p>
+      <button type="button"
+              id="detail-retry"
+              class="button button-primary">
+        حاول تاني
+      </button>
+    </div>
+
+    <article id="listing-detail" hidden>
+
+      <div class="mobile-price-strip" aria-label="السعر والمواصفات الأساسية">
+        <strong id="mobile-detail-price"></strong>
+
+        <div class="mobile-price-facts">
+          <span id="mobile-detail-area"></span>
+          <span id="mobile-detail-rooms"></span>
+        </div>
+      </div>
+
+      <div class="detail-layout">
+        <div class="detail-main">
+
+          <section class="gallery-section" aria-label="صور العقار">
+            <div class="gallery-frame" id="gallery-frame">
+
+              <button type="button"
+                      id="gallery-open"
+                      class="gallery-open"
+                      aria-label="كبّر الصورة الحالية">
+                <span id="gallery-image" class="gallery-image"></span>
+              </button>
+
+              <span id="gallery-counter"
+                    class="gallery-counter"
+                    aria-live="polite"></span>
+
+              <button type="button"
+                      class="gallery-arrow gallery-prev"
+                      id="gallery-prev"
+                      aria-label="الصورة السابقة">
+                ›
+              </button>
+
+              <button type="button"
+                      class="gallery-arrow gallery-next"
+                      id="gallery-next"
+                      aria-label="الصورة التالية">
+                ‹
+              </button>
+            </div>
+
+            <div id="gallery-thumbnails"
+                 class="gallery-thumbnails"
+                 role="group"
+                 aria-label="اختار صورة"></div>
+
+            <p class="muted small-text gallery-hint">
+              اسحب الصورة يمين أو شمال، أو اضغط عليها عشان تكبّرها.
+            </p>
+          </section>
+
+          <p id="mobile-detail-location" class="mobile-only muted"></p>
+
+          <div id="share-status"
+               class="share-status"
+               role="status"
+               aria-live="polite"></div>
+
+          <section class="content-panel" aria-labelledby="facts-title">
+            <h2 id="facts-title">مواصفات العقار</h2>
+
+            <table class="facts-table">
+              <caption class="sr-only">المواصفات الأساسية للعقار</caption>
+              <tbody id="facts-body"></tbody>
+            </table>
+          </section>
+
+          <section class="content-panel" aria-labelledby="desc-title">
+            <h2 id="desc-title">تفاصيل أكتر</h2>
+            <p id="detail-description" class="preserve-lines"></p>
+          </section>
+
+          <section class="content-panel" aria-labelledby="location-title">
+            <h2 id="location-title">مكان العقار</h2>
+
+            <dl class="location-list">
+              <div>
+                <dt>المدينة</dt>
+                <dd id="location-city"></dd>
+              </div>
+
+              <div>
+                <dt>المنطقة</dt>
+                <dd id="location-district"></dd>
+              </div>
+
+              <div>
+                <dt>الشارع</dt>
+                <dd id="location-street"></dd>
+              </div>
+            </dl>
+
+            <p class="muted small-text">
+              اتفق مع المالك على مكان المعاينة قبل ما تروح.
+            </p>
+          </section>
+
+          <section class="content-panel verification-panel"
+                   aria-labelledby="verification-title">
+
+            <h2 id="verification-title">التحقق من العقار</h2>
+
+            <div id="verification-preview-notice"
+                 class="notice notice-sand preview-notice"
+                 hidden>
+              <strong>
+                ده شكل شاشة التحقق بعد ما يتم فعلاً، مش تحقق حقيقي.
+              </strong>
+              <p>العلامات والتاريخ اللي تحت أمثلة للتوضيح بس.</p>
+            </div>
+
+            <div id="verification-status"></div>
+
+            <ul id="verification-checks" class="verification-list"></ul>
+
+            <p id="verification-date" class="muted"></p>
+
+            <div class="notice">
+              <strong>خلي بالك</strong>
+
+              <p>
+                التحقق المبدئي مش بديل عن مراجعة المستندات الأصلية
+                مع محامي ومعاينة العقار بنفسك قبل دفع أي مبلغ.
+              </p>
+
+              <a href="/about.html#verification-limits">
+                اعرف التحقق بيشمل إيه
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail-sidebar">
+          <section class="contact-panel" aria-label="السعر والتواصل">
+            <p id="detail-deal" class="eyebrow"></p>
+            <h2 id="detail-price" class="detail-price"></h2>
+            <p id="detail-unit-price" class="muted"></p>
+
+            <div id="detail-summary" class="property-summary"></div>
+
+            <hr>
+
+            <p id="contact-explanation">
+              تواصل بخصوص العقار على ماسنجر.
+            </p>
+
+            <a id="owner-contact"
+               class="button button-whatsapp button-full"
+               href="/about.html#contact">
+              تواصل بخصوص العقار
+            </a>
+
+            <p class="muted small-text">
+              واضح مش طرف في البيع أو الإيجار،
+              ومش بنطلب منك أي تحويلات مالية.
+            </p>
+
+            <dl class="listing-meta">
+              <div>
+                <dt>رقم الإعلان</dt>
+                <dd id="detail-id" dir="ltr"></dd>
+              </div>
+
+              <div>
+                <dt>تاريخ الإضافة</dt>
+                <dd id="detail-added"></dd>
+              </div>
+            </dl>
+
+            <a id="report-listing"
+               class="report-link"
+               href="/about.html#report">
+              إبلاغ عن مشكلة في الإعلان
+            </a>
+          </section>
+        </aside>
+      </div>
+
+      <section class="section-spacing" aria-labelledby="similar-title">
+        <div class="section-heading">
+          <h2 id="similar-title">عقارات ممكن تعجبك</h2>
+
+          <a id="all-similar-link" href="/" class="text-link">
+            كل العقارات ←
+          </a>
+        </div>
+
+        <div id="similar-listings" class="listings-grid"></div>
+
+        <p id="similar-empty" class="muted" hidden>
+          مفيش عقارات مشابهة دلوقتي.
+        </p>
+      </section>
+    </article>
+
+    <noscript>
+      <div class="notice">
+        شغّل JavaScript عشان تشوف تفاصيل العقار.
+        <a href="/">ارجع للرئيسية</a>
+      </div>
+    </noscript>
+  </main>
+
+  <dialog id="lightbox"
+          class="lightbox"
+          aria-labelledby="lightbox-title">
+
+    <div class="lightbox-inner">
+      <div class="lightbox-header">
+        <h2 id="lightbox-title">صور العقار</h2>
+
+        <button id="lightbox-close"
+                class="button button-light"
+                type="button"
+                aria-label="اقفل الصورة">
+          إغلاق ×
+        </button>
+      </div>
+
+      <div id="lightbox-image" class="lightbox-image"></div>
+
+      <div class="lightbox-controls">
+        <button id="lightbox-prev"
+                class="button button-light"
+                type="button">
+          › السابقة
+        </button>
+
+        <span id="lightbox-counter" aria-live="polite"></span>
+
+        <button id="lightbox-next"
+                class="button button-light"
+                type="button">
+          التالية ‹
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" width="116" height="48" alt="واضح">
+        <p>عقارات من المالك مباشرة.</p>
+      </div>
+
+      <nav aria-label="روابط الموقع">
+        <h2>الموقع</h2>
+        <a href="/">العقارات</a>
+        <a href="/prices.html">لوحة الأسعار</a>
+        <a href="/add.html">أضف عقارك</a>
+      </nav>
+
+      <nav aria-label="المساعدة والثقة">
+        <h2>الثقة والمساعدة</h2>
+        <a href="/about.html">عن واضح</a>
+        <a href="/about.html#privacy">الخصوصية</a>
+        <a href="/about.html#report">الإبلاغ عن مشكلة</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span data-year>٢٠٢٦</span> واضح</span>
+      <span>من غير عمولة وساطة.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-contact" id="mobile-contact" hidden>
+    <a id="mobile-owner-contact"
+       class="button button-whatsapp"
+       href="/about.html#contact">
+      تواصل بخصوص العقار
+    </a>
+  </div>
+</body>
+</html>
