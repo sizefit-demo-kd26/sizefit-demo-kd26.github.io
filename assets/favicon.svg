@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="64"
+     height="64"
+     viewBox="0 0 64 64">
+
+  <title>واضح</title>
+
+  <rect x="0"
+        y="0"
+        width="64"
+        height="64"
+        rx="15"
+        fill="#124c43"/>
+
+  <path d="M12 31L32 13L52 31"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="4.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M17 28V50H47V28"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M25 38L30 43L40 33"
+        fill="none"
+        stroke="#d9c7a8"
+        stroke-width="4.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
