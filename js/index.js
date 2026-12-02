@@ -436,10 +436,7 @@
     );
 
     document.title =
-      "عقارات " +
-      W.getCity(config, filters.city).name +
-      " من المالك مباشرة | " +
-      config.siteName;
+      config.siteName + " | عقارات من المالك مباشرة";
 
     return true;
   }
