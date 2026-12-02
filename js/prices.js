@@ -920,9 +920,7 @@
     );
 
     document.title =
-      "أسعار عقارات " +
-      W.getCity(config, city.value).name +
-      " | " + config.siteName;
+      "لوحة أسعار العقارات | " + config.siteName;
   }
 
   async function init() {
