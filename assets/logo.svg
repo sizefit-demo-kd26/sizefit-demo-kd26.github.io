@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="116"
+     height="48"
+     viewBox="0 0 116 48"
+     role="img"
+     aria-labelledby="logo-title">
+
+  <title id="logo-title">واضح</title>
+
+  <g transform="translate(80 6)">
+    <rect x="0"
+          y="0"
+          width="36"
+          height="36"
+          rx="9"
+          fill="#124c43"/>
+
+    <path d="M7 17.5L18 8L29 17.5"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <path d="M10 16V28H26V16"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <path d="M14.5 21.5L17.5 24.5L23 19"
+          fill="none"
+          stroke="#d9c7a8"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+
+  <text x="37"
+        y="31"
+        text-anchor="middle"
+        direction="rtl"
+        font-family="Tajawal, Cairo, Tahoma, Arial, sans-serif"
+        font-size="27"
+        font-weight="bold"
+        fill="#124c43">واضح</text>
+</svg>
