@@ -2846,3 +2846,51 @@ hr {
     color: #000000;
   }
 }
+/* Land listings: aerial photo with the parcel boundary drawn on it. */
+.parcel-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.parcel-frame > svg:not(.parcel-outline),
+.parcel-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.parcel-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.parcel-shape {
+  fill: rgba(255, 106, 0, 0.18);
+  stroke: #ff6a00;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.parcel-tag {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #8a3a00;
+  border: 1px solid #ff6a00;
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border-radius: 6px;
+}
+
+.property-card-land .property-summary {
+  font-weight: 800;
+}
