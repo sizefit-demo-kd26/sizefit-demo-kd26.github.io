@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124c43">
+  <meta name="description" content="لوحة أسعار العقارات الأسبوعية على واضح. قارن أسعار البيع والإيجار حسب المنطقة والشارع ونوع العقار.">
+  <title>لوحة أسعار العقارات | واضح</title>
+
+  <link rel="canonical" href="https://wadeh.example/prices.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="واضح">
+  <meta property="og:title" content="لوحة أسعار العقارات | واضح">
+  <meta property="og:description" content="اعرف متوسطات أسعار العقارات قبل ما تشتري أو تأجر.">
+  <meta property="og:url" content="https://wadeh.example/prices.html">
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/prices.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">انتقل للمحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="واضح - الصفحة الرئيسية">
+        <img src="/assets/logo.svg" width="116" height="48" alt="واضح">
+      </a>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="/">العقارات</a>
+        <a href="/prices.html" aria-current="page">الأسعار</a>
+        <a href="/about.html">عن واضح</a>
+      </nav>
+
+      <a href="/add.html" class="button button-primary header-cta">
+        أضف عقارك
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="prices-page">
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">لوحة الأسعار الأسبوعية</span>
+        <h1>اعرف السعر قبل ما تقرر.</h1>
+
+        <p>
+          قارن أسعار البيع والإيجار في
+          <span data-city-name>رشيد</span>،
+          حسب المنطقة والشارع ونوع العقار.
+        </p>
+      </div>
+    </section>
+
+    <div class="container section-spacing">
+
+      <div id="prices-sample-notice"
+           class="notice notice-sand"
+           hidden>
+        <strong>أسعار تجريبية — مش أسعار السوق الحقيقية</strong>
+        <p>
+          كل الأرقام وتاريخ الأسعار هنا أمثلة لتجربة الموقع.
+          متعتمدش عليها في تقييم عقار أو اتخاذ قرار بالشراء أو الإيجار.
+        </p>
+      </div>
+
+      <div id="prices-loading" class="empty-state" role="status">
+        بنحمّل لوحة الأسعار...
+      </div>
+
+      <div id="prices-error" class="empty-state" role="alert" hidden>
+        <h2>مقدرناش نحمّل الأسعار.</h2>
+        <p>اتأكد من الإنترنت وجرّب تاني.</p>
+        <button id="prices-retry"
+                type="button"
+                class="button button-primary">
+          حاول تاني
+        </button>
+      </div>
+
+      <section id="prices-content" hidden>
+
+        <div class="price-toolbar">
+          <div>
+            <h2>أسعار <span data-city-name>رشيد</span></h2>
+
+            <p class="muted">
+              آخر تحديث:
+              <time id="prices-updated"></time>
+            </p>
+          </div>
+
+          <button id="print-prices"
+                  class="button button-outline no-print"
+                  type="button">
+            اطبع الأسعار
+          </button>
+        </div>
+
+        <form id="price-filters" class="price-filters no-print">
+          <div class="field" id="price-city-field">
+            <label for="price-city">المدينة</label>
+            <select id="price-city" name="city">
+              <option value="rashid">رشيد</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="price-district">المنطقة</label>
+            <select id="price-district" name="district">
+              <option value="">كل المناطق</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="price-property">نوع العقار</label>
+            <select id="price-property" name="property">
+              <option value="">كل الأنواع</option>
+              <option value="apartment">شقة</option>
+              <option value="house">بيت</option>
+              <option value="shop">محل</option>
+              <option value="land">أرض</option>
+              <option value="office">مكتب</option>
+              <option value="other">نوع تاني</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="price-stats">
+          <article class="stat">
+            <span>متوسط سعر المتر المعروض</span>
+            <strong id="average-sale">—</strong>
+            <small>جنيه / م²</small>
+          </article>
+
+          <article class="stat">
+            <span>متوسط الإيجار المعروض</span>
+            <strong id="average-rent">—</strong>
+            <small>جنيه / شهر</small>
+          </article>
+
+          <article class="stat stat-count">
+            <span>عدد نتائج الأسعار</span>
+            <strong id="price-row-count">—</strong>
+            <small>حسب الفلاتر المختارة</small>
+          </article>
+        </div>
+
+        <p id="price-results-status"
+           class="sr-only"
+           role="status"
+           aria-live="polite"></p>
+
+        <section class="content-panel price-records-panel"
+                 aria-labelledby="price-table-title">
+
+          <h2 id="price-table-title">الأسعار حسب الشارع</h2>
+
+          <p class="muted">
+            البيع بالجنيه للمتر المربع، والإيجار بالجنيه للشهر.
+            التغير مقارنة بالأسبوع اللي فات.
+          </p>
+
+          <div id="price-table-wrapper"
+               class="table-scroll desktop-price-table"
+               tabindex="0"
+               role="region"
+               aria-label="جدول أسعار العقارات">
+
+            <table class="price-table">
+              <caption class="sr-only">
+                الأسعار الأسبوعية وتغيرها خلال آخر ستة أسابيع
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">المنطقة والشارع</th>
+                  <th scope="col">نوع العقار</th>
+                  <th scope="col">بيع / م²</th>
+                  <th scope="col">تغير البيع</th>
+                  <th scope="col">إيجار / شهر</th>
+                  <th scope="col">تغير الإيجار</th>
+                </tr>
+              </thead>
+
+              <tbody id="price-table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="price-mobile-cards"
+               class="price-mobile-cards"
+               aria-label="أسعار المناطق والشوارع"></div>
+
+          <div id="prices-empty" class="empty-state" hidden>
+            <h3>مفيش أسعار للفلاتر دي.</h3>
+            <p>جرّب تختار منطقة أو نوع عقار تاني.</p>
+          </div>
+
+          <p class="muted small-text price-change-legend">
+            ↑ زيادة · ↓ انخفاض · ٠٪ مفيش تغير · — مفيش بيانات
+          </p>
+
+          <p id="history-range"
+             class="muted small-text"
+             hidden></p>
+        </section>
+
+        <section class="content-panel"
+                 aria-labelledby="chart-title">
+
+          <div class="section-heading">
+            <h2 id="chart-title">قارن الأسعار</h2>
+
+            <div class="field no-print">
+              <label for="chart-metric">نوع المقارنة</label>
+
+              <select id="chart-metric">
+                <option value="sale">سعر المتر للبيع</option>
+                <option value="rent">الإيجار الشهري</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="chart-description" class="muted">
+            مقارنة متوسطات الأسعار حسب المنطقة.
+          </p>
+
+          <div id="price-chart"
+               class="price-chart"
+               role="group"
+               aria-label="رسم بياني لمتوسطات الأسعار"></div>
+
+          <p id="chart-empty" class="muted" hidden>
+            مفيش بيانات كفاية للمقارنة.
+          </p>
+        </section>
+      </section>
+
+      <section class="content-panel"
+               aria-labelledby="method-title">
+
+        <h2 id="method-title">بنجيب الأسعار منين؟</h2>
+
+        <p>
+          في النسخة الفعلية من واضح، بنجمع أسعار العرض من العقارات
+          اللي عدّت التحقق، ومن الأسعار اللي الملاك بيبلغونا بيها.
+          بنراجع البيانات عشان نستبعد التكرار والأسعار غير الموثوق فيها.
+        </p>
+
+        <p>
+          بنحسب متوسط سعر المتر للبيع ومتوسط إيجار الشهر،
+          حسب المنطقة والشارع ونوع العقار.
+          وبنقارن الأسعار بالأسابيع اللي فاتت لما تكون البيانات كفاية.
+        </p>
+
+        <div class="notice">
+          <strong>السعر المطلوب مش شرط يكون سعر البيع النهائي.</strong>
+
+          <p>
+            التشطيب والدور والموقع وحالة العقار كلها حاجات بتأثر على السعر.
+            الأرقام هنا للمقارنة، مش تقييم رسمي لعقار بعينه.
+            المتوسط الإجمالي بيحسب متوسط صفوف الأسعار الظاهرة،
+            مش متوسط كل العقارات الموجودة في السوق.
+          </p>
+        </div>
+
+        <a href="/about.html" class="text-link">
+          اعرف أكتر عن واضح ←
+        </a>
+      </section>
+
+      <section class="cta-panel no-print">
+        <div>
+          <h2>تعرف سعر عقار في منطقتك؟</h2>
+          <p>شاركنا المعلومة وساعدنا نفهم السوق أحسن.</p>
+        </div>
+
+        <a data-wa="priceReport"
+           href="/about.html#contact"
+           class="button button-light">
+          شارك معلومة عن الأسعار
+        </a>
+      </section>
+
+      <noscript>
+        <div class="notice">
+          شغّل JavaScript عشان تشوف الأسعار والرسم البياني.
+          تقدر تقرأ طريقة جمع الأسعار من غيره.
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" width="116" height="48" alt="واضح">
+        <p>عقارات من المالك مباشرة.</p>
+      </div>
+
+      <nav aria-label="روابط الموقع">
+        <h2>الموقع</h2>
+        <a href="/">العقارات</a>
+        <a href="/prices.html">لوحة الأسعار</a>
+        <a href="/add.html">أضف عقارك</a>
+      </nav>
+
+      <nav aria-label="المساعدة والثقة">
+        <h2>الثقة والمساعدة</h2>
+        <a href="/about.html">عن واضح</a>
+        <a href="/about.html#privacy">الخصوصية</a>
+        <a href="/about.html#report">الإبلاغ عن مشكلة</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span data-year>٢٠٢٦</span> واضح</span>
+      <span>من غير عمولة وساطة.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-contact" id="mobile-contact" hidden>
+    <a data-wa="priceReport"
+       class="button button-whatsapp"
+       href="/about.html#contact">
+      اسألنا عن الأسعار على ماسنجر
+    </a>
+  </div>
+</body>
+</html>
