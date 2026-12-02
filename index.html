@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124c43">
+  <meta name="description" content="واضح — عقارات من المالك مباشرة، من غير سمسار. دور على عقارك واعرف أسعار المناطق والشوارع.">
+  <title>واضح | عقارات من المالك مباشرة</title>
+
+  <link rel="canonical" href="https://wadeh.example/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="واضح">
+  <meta property="og:title" content="واضح | عقارات من المالك مباشرة">
+  <meta property="og:description" content="دور على عقارك من المالك مباشرة، واعرف الأسعار قبل ما تقرر.">
+  <meta property="og:url" content="https://wadeh.example/">
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل للمحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="واضح - الصفحة الرئيسية">
+        <img src="/assets/logo.svg" width="116" height="48" alt="واضح">
+      </a>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="/" aria-current="page">العقارات</a>
+        <a href="/prices.html">الأسعار</a>
+        <a href="/about.html">عن واضح</a>
+      </nav>
+
+      <a href="/add.html" class="button button-primary header-cta">
+        أضف عقارك
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero home-hero">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            واضح
+          </span>
+
+          <h1>عقارك من المالك مباشرة.</h1>
+
+          <p class="hero-description">
+            من غير سمسار ولا عمولة. بنتحقق من العقارات قبل النشر.
+          </p>
+
+          <div class="trust-points home-trust">
+            <span>✓ تواصل مباشر</span>
+            <span>✓ تحقق قبل النشر</span>
+            <span>✓ إضافة مجانية</span>
+          </div>
+        </div>
+
+        <div class="hero-aside">
+          <span class="hero-aside-label">قبل ما تشتري أو تأجر</span>
+          <h2>اعرف سعر المنطقة الأول.</h2>
+          <p>قارن الأسعار حسب المنطقة والشارع ونوع العقار.</p>
+          <a class="text-link" href="/prices.html">
+            شوف لوحة الأسعار ←
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section container" aria-labelledby="search-title">
+      <div class="search-panel">
+        <div class="section-heading desktop-search-heading">
+          <h2 id="search-title">بتدور على إيه؟</h2>
+
+          <button id="clear-filters"
+                  class="button button-text"
+                  type="button">
+            امسح الفلاتر
+          </button>
+        </div>
+
+        <form id="search-form" action="/" method="get">
+          <div class="search-primary">
+            <div class="field city-filter" id="city-field">
+              <label for="city">المدينة</label>
+              <select name="city" id="city">
+                <option value="rashid">رشيد</option>
+              </select>
+            </div>
+
+            <div class="field desktop-deal">
+              <label for="deal">بيع ولا إيجار؟</label>
+              <select name="deal" id="deal">
+                <option value="">الكل</option>
+                <option value="sale">بيع</option>
+                <option value="rent">إيجار</option>
+              </select>
+            </div>
+
+            <div id="deal-segments"
+                 class="deal-segments"
+                 role="group"
+                 aria-label="نوع العرض"
+                 hidden>
+              <button type="button"
+                      data-deal=""
+                      aria-pressed="true">
+                الكل
+              </button>
+              <button type="button"
+                      data-deal="sale"
+                      aria-pressed="false">
+                بيع
+              </button>
+              <button type="button"
+                      data-deal="rent"
+                      aria-pressed="false">
+                إيجار
+              </button>
+            </div>
+          </div>
+
+          <details id="advanced-filters" class="advanced-filters" open>
+            <summary>
+              <span class="filter-summary-label">
+                <svg viewBox="0 0 24 24"
+                     width="21"
+                     height="21"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16"/>
+                  <circle cx="9" cy="7" r="2.5" fill="#ffffff"/>
+                  <circle cx="15" cy="12" r="2.5" fill="#ffffff"/>
+                  <circle cx="8" cy="17" r="2.5" fill="#ffffff"/>
+                </svg>
+
+                فلاتر أكتر
+
+                <span id="active-filter-count"
+                      class="filter-count"
+                      aria-label="عدد الفلاتر الإضافية"
+                      hidden>٠</span>
+              </span>
+
+              <svg class="disclosure-chevron"
+                   viewBox="0 0 24 24"
+                   width="20"
+                   height="20"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+
+            <div class="advanced-content">
+              <div class="filter-grid">
+                <div class="field">
+                  <label for="property">نوع العقار</label>
+                  <select name="property" id="property">
+                    <option value="">كل الأنواع</option>
+                    <option value="apartment">شقة</option>
+                    <option value="house">بيت</option>
+                    <option value="shop">محل</option>
+                    <option value="land">أرض</option>
+                    <option value="office">مكتب</option>
+                    <option value="other">نوع تاني</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="district">المنطقة</label>
+                  <select name="district" id="district">
+                    <option value="">كل المناطق</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="rooms">عدد الغرف</label>
+                  <select name="rooms" id="rooms">
+                    <option value="">أي عدد</option>
+                    <option value="1">غرفة أو أكتر</option>
+                    <option value="2">غرفتين أو أكتر</option>
+                    <option value="3">٣ غرف أو أكتر</option>
+                    <option value="4">٤ غرف أو أكتر</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="max-price">أقصى سعر بالجنيه</label>
+                  <input id="max-price"
+                         name="max"
+                         type="text"
+                         inputmode="numeric"
+                         maxlength="16"
+                         placeholder="من غير حد"
+                         aria-describedby="price-hint filter-error">
+
+                  <small id="price-hint">
+                    سعر البيع أو إيجار الشهر
+                  </small>
+                </div>
+              </div>
+
+              <p id="filter-error"
+                 class="form-error"
+                 role="alert"
+                 hidden></p>
+
+              <div class="filter-actions">
+                <button class="button button-primary" type="submit">
+                  اعرض العقارات
+                </button>
+
+                <button id="mobile-clear-filters"
+                        class="button button-text mobile-only"
+                        type="button">
+                  امسح الفلاتر
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <div id="active-filters"
+               class="active-filters"
+               aria-label="الفلاتر المختارة"
+               hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="container listings-section"
+             aria-labelledby="listings-title">
+
+      <div id="sample-notice"
+           class="notice notice-sand catalogue-sample-notice"
+           hidden>
+        <strong>نسخة تجريبية</strong>
+        <p>العقارات اللي عليها علامة «نموذج تجريبي» مش معروضة فعلاً.</p>
+      </div>
+
+      <div class="results-heading">
+        <div>
+          <h2 id="listings-title">العقارات</h2>
+          <p id="results-count" class="muted" role="status" aria-live="polite">
+            بنحمّل العقارات...
+          </p>
+        </div>
+
+        <div class="sort-field">
+          <label for="sort">الترتيب</label>
+          <select id="sort" name="sort">
+            <option value="newest">الأحدث الأول</option>
+            <option value="price-asc">الأقل سعراً</option>
+            <option value="price-desc">الأعلى سعراً</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listings-grid"
+           class="listings-grid"
+           aria-busy="true">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-symbol" aria-hidden="true">⌕</span>
+        <h3>ملقيناش عقار بالمواصفات دي.</h3>
+        <p>جرّب تغيّر المنطقة أو تزود حدود السعر.</p>
+
+        <button id="empty-reset"
+                class="button button-primary"
+                type="button">
+          اعرض كل العقارات
+        </button>
+      </div>
+
+      <div id="load-error" class="empty-state" role="alert" hidden>
+        <h3>مقدرناش نحمّل العقارات.</h3>
+        <p>اتأكد من الإنترنت وجرّب تاني.</p>
+
+        <button id="retry-load"
+                class="button button-primary"
+                type="button">
+          حاول تاني
+        </button>
+      </div>
+
+      <noscript>
+        <div class="notice">
+          شغّل JavaScript عشان تشوف العقارات وتستخدم الفلاتر.
+          تقدر تقرأ
+          <a href="/about.html">طريقة التحقق</a>
+          أو
+          <a href="/add.html">خطوات إضافة عقارك</a>
+          من غيره.
+        </div>
+      </noscript>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">الثقة قبل الإعلان</span>
+          <h2>يعني إيه عقار موثّق على واضح؟</h2>
+          <p>
+            قبل ما ننشر عقار حقيقي، بنتكلم مع المالك في مكالمة فيديو
+            وبنراجع أربع حاجات أساسية.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="step-number">١</span>
+            <h3>هوية المالك</h3>
+            <p>بنشوف بطاقة الرقم القومي أثناء المكالمة.</p>
+          </article>
+
+          <article class="feature">
+            <span class="step-number">٢</span>
+            <h3>مستند الملكية</h3>
+            <p>بنراجع المستند اللي المالك بيقدمه لإثبات علاقته بالعقار.</p>
+          </article>
+
+          <article class="feature">
+            <span class="step-number">٣</span>
+            <h3>إيصال كهرباء</h3>
+            <p>بنشوف إيصال حديث ونقارن بياناته ببيانات العقار.</p>
+          </article>
+
+          <article class="feature">
+            <span class="step-number">٤</span>
+            <h3>جولة فيديو مباشرة</h3>
+            <p>بنشوف العقار في مكالمة مباشرة، مش صور بس.</p>
+          </article>
+        </div>
+
+        <p class="muted verification-disclaimer">
+          التحقق المبدئي مش ضمان قانوني للملكية أو سلامة العقار.
+          <a href="/about.html#verification-limits">
+            اعرف حدود التحقق
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="container section-spacing">
+      <div class="cta-panel">
+        <div>
+          <h2>عندك عقار عايز تبيعه أو تأجره؟</h2>
+          <p>اعرضه مجاناً ووصل للناس اللي بتدور عليه.</p>
+        </div>
+
+        <a href="/add.html" class="button button-light">
+          أضف عقارك مجاناً
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" width="116" height="48" alt="واضح">
+        <p>عقارات من المالك مباشرة.</p>
+        <p class="muted">
+          البداية من <span data-city-name>رشيد</span>.
+        </p>
+      </div>
+
+      <nav aria-label="روابط الموقع">
+        <h2>الموقع</h2>
+        <a href="/">العقارات</a>
+        <a href="/prices.html">لوحة الأسعار</a>
+        <a href="/add.html">أضف عقارك</a>
+      </nav>
+
+      <nav aria-label="المساعدة والثقة">
+        <h2>الثقة والمساعدة</h2>
+        <a href="/about.html">عن واضح</a>
+        <a href="/about.html#privacy">الخصوصية</a>
+        <a href="/about.html#report">الإبلاغ عن مشكلة</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span data-year>٢٠٢٦</span> واضح</span>
+      <span>من غير عمولة وساطة.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-contact" id="mobile-contact" hidden>
+    <a class="button button-whatsapp"
+       data-wa="general"
+       href="/about.html#contact">
+      كلم واضح على ماسنجر
+    </a>
+  </div>
+</body>
+</html>
